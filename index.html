@@ -184,10 +184,11 @@ input[dir=ltr]{text-align:left}
 
     <div class="sec">
       <h2>نسخة احتياطية</h2>
-      <p class="sub">البيانات محفوظة في هذا المتصفح فقط، وهذه النسخة خاصة بالمكتبة وحدها ولا تمس بيانات تطبيقاتك. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات المتصفح.</p>
+      <p class="sub">القائمة الافتراضية للأجهزة الجديدة تُقرأ من ملف library.json المرفوع مع الصفحة. لتحديثها: صدّر نسخة من هنا، وسمّها library.json، واستبدل بها الملف في المستودع. والبيانات محفوظة في هذا المتصفح فقط، وهذه النسخة خاصة بالمكتبة وحدها ولا تمس بيانات تطبيقاتك. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات المتصفح.</p>
       <div class="row">
         <button class="btn" id="exp">تصدير النسخة</button>
         <button class="btn alt" id="imp">استيراد نسخة</button>
+        <button class="btn alt" id="rst">استعادة القائمة الافتراضية</button>
         <input type="file" id="file" accept=".json,application/json" hidden>
       </div>
     </div>
@@ -204,7 +205,18 @@ var COLORS=['#1f2a44','#2f4a43','#5e1a33','#3b3226','#4a3a5c','#6b5530','#2a4452
 var state={title:DEF_TITLE,projects:[],mode:'same'}, editId=null, icon=ICONS[0], color='', kind='book';
 var $=function(id){return document.getElementById(id)};
 
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.projects))state=clean(d)}catch(e){}}
+var ready=false;
+/* أول تشغيل على أي جهاز أو اختصار: إن لم توجد قائمة محفوظة تُقرأ القائمة الافتراضية من library.json */
+function seed(force){
+  return fetch('library.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():Promise.reject()})
+   .then(function(d){var c=clean(d);if(c.projects.length){state=c;save()}ready=true})
+   .catch(function(){ready=true;if(force)toast('تعذّرت قراءة library.json')});
+}
+function load(){
+  var raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(raw){try{var d=JSON.parse(raw);if(d&&Array.isArray(d.projects)){state=clean(d);ready=true;return Promise.resolve()}}catch(e){}}
+  return seed(false);
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('تعذّر الحفظ في هذا المتصفح')}}
 function clean(d){
   var out={title:String(d.title||DEF_TITLE).slice(0,40),projects:[],mode:d.mode==='tab'?'tab':'same'};
@@ -257,7 +269,7 @@ function renderHome(){
     g.appendChild(a);
   });
   var none=!state.projects.length;
-  $('empty').hidden=!none;g.hidden=none;
+  $('empty').hidden=!(ready&&none);g.hidden=none;
   $('title').textContent=state.title;var L=state.title.length;$('title').style.setProperty('--tsize',L<=16?'':L<=26?'clamp(1.7rem,5vw,2.4rem)':'clamp(1.3rem,4vw,1.8rem)');$('brandName').textContent=state.title;document.title=state.title;
   $('sub').textContent=none?'ابدأ بإضافة كتبك':state.projects.length+' في المكتبة';
   $('count').textContent=state.projects.length+' على الرف';
@@ -320,6 +332,7 @@ $('exp').onclick=function(){
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='library-backup-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('تم تصدير النسخة');
 };
+$('rst').onclick=function(){if(confirm('استعادة القائمة الافتراضية من library.json؟\nسيحل هذا محل ما على الرفوف الآن.'))seed(true).then(function(){resetForm();renderAll();toast('تمت الاستعادة')})};
 $('imp').onclick=function(){$('file').click()};
 $('file').onchange=function(){
   var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();
@@ -335,7 +348,7 @@ $('file').onchange=function(){
 document.addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(b)view(b.dataset.view)});
 window.addEventListener('hashchange',function(){view(location.hash.slice(1))});
 
-load();renderAll();view(location.hash.slice(1));
+renderAll();view(location.hash.slice(1));load().then(function(){renderAll()});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 })();
