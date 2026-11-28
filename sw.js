@@ -1,6 +1,6 @@
 // عند تعديل أي ملف من ملفات البوابة غيّر رقم الإصدار ليصل التحديث للأجهزة
-const CACHE = 'dhakhira-v8';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './library.json', './fonts/LotusLotfi-Regular.ttf', './fonts/LotusLotfi-Bold.ttf', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'dhakhira-v9';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './library.json', './fonts/LotusLotfi-Regular.ttf', './fonts/LotusLotfi-Bold.ttf', './icons/stack-192.png', './icons/stack-512.png', './icons/stack-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
