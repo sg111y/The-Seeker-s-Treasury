@@ -9,6 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الذخيرة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -37,8 +40,11 @@ a{color:inherit;text-decoration:none}
 .side .foot{margin-top:auto;color:var(--muted);font-size:.85rem;padding:8px}
 main{flex:1;overflow:auto;padding:34px clamp(16px,4vw,52px) 54px}
 .head{text-align:center;margin-bottom:30px}
-h1{font-family:"Title Font","Lotus Lotfi",serif;font-size:var(--tsize,clamp(2.1rem,6vw,3.1rem));color:var(--burg);line-height:1.7;font-weight:700;margin:0}
-.plaque{display:inline-block;max-width:100%;padding:12px clamp(26px,6vw,64px) 10px;border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px rgba(184,146,58,.55);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));margin-bottom:14px}
+h1{font-family:"Title Font","Aref Ruqaa","Lotus Lotfi",serif;font-size:var(--tsize,clamp(2.3rem,7vw,3.6rem));color:#f5e6b8;line-height:1.75;font-weight:700;margin:0;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.plaque{position:relative;isolation:isolate;display:inline-block;max-width:calc(100% - 96px);margin:6px 48px 16px;padding:4px clamp(28px,6vw,70px) 2px;background:linear-gradient(180deg,#2a3858,#1f2a44 55%,#18213a);box-shadow:0 8px 16px rgba(31,42,68,.28),inset 0 0 0 4px #1f2a44,inset 0 0 0 5px rgba(220,194,124,.8),inset 0 0 0 8px #1f2a44,inset 0 0 0 9px rgba(220,194,124,.35)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:14px;bottom:-14px;width:54px;background:#141b30;z-index:-1}
+.plaque::before{right:-44px;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 50%,100% 100%,0 100%)}
+.plaque::after{left:-44px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,20px 50%)}
 .sub{color:var(--muted);font-size:1rem}
 .search{display:block;margin:18px auto 0;width:min(100%,320px);padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
 /* الرف */
@@ -78,7 +84,7 @@ box-shadow:0 8px 14px rgba(40,25,10,.30),0 1px 0 rgba(255,255,255,.12) inset;ove
 .sec h2{font-size:1.2rem;color:var(--burg);margin-bottom:10px;font-weight:700}
 .pg{max-width:760px;margin:0 auto 22px;text-align:center}
 label{display:block;margin:10px 0 4px;font-size:.95rem}
-input[type=text],input[type=url],input[type=password],textarea,select{width:100%;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fffdf7}
+input[type=text],input[type=url],textarea,select{width:100%;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#fffdf7}
 input[dir=ltr]{text-align:left}
 .icons,.swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .icons button{font-size:1.35rem;width:42px;height:42px;border-radius:10px;border:2px solid transparent;background:var(--panel);cursor:pointer}
@@ -177,17 +183,6 @@ input[dir=ltr]{text-align:left}
     </div>
 
     <div class="sec">
-      <h2>المزامنة السحابية (اختياري)</h2>
-      <p class="sub">لتظهر مكتبتك نفسها في Safari وفي اختصار الشاشة الرئيسية وعلى كل أجهزتك. أدخل بيانات Supabase وحسابك نفسه المستخدم في دفتر إنجازي، مرة واحدة في كل واجهة. بعدها تعمل المزامنة تلقائياً.</p>
-      <label for="sbUrl">رابط المشروع</label><input type="url" id="sbUrl" dir="ltr" placeholder="https://xxxx.supabase.co">
-      <label for="sbKey">المفتاح العام (anon key)</label><input type="text" id="sbKey" dir="ltr">
-      <label for="sbMail">البريد</label><input type="text" id="sbMail" dir="ltr" autocomplete="email">
-      <label for="sbPass">كلمة المرور</label><input type="password" id="sbPass" autocomplete="current-password">
-      <div class="row"><button class="btn" id="sbIn" type="button">دخول ومزامنة</button><button class="btn alt" id="sbNow" type="button">مزامنة الآن</button><button class="btn alt" id="sbOut" type="button">خروج</button></div>
-      <p class="sub" id="cloudMsg" style="margin-top:8px"></p>
-    </div>
-
-    <div class="sec">
       <h2>نسخة احتياطية</h2>
       <p class="sub">البيانات محفوظة في هذا المتصفح فقط، وهذه النسخة خاصة بالمكتبة وحدها ولا تمس بيانات تطبيقاتك. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات المتصفح.</p>
       <div class="row">
@@ -210,16 +205,16 @@ var state={title:DEF_TITLE,projects:[],mode:'same'}, editId=null, icon=ICONS[0],
 var $=function(id){return document.getElementById(id)};
 
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.projects))state=clean(d)}catch(e){}}
-function save(quiet){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(SEEDK,'1')}catch(e){toast('تعذّر الحفظ في هذا المتصفح')}if(!quiet)sched()}
-/*C1*/function clean(d){
-  var out={title:String(d.title||DEF_TITLE).slice(0,40),projects:[],mode:d.mode==='tab'?'tab':'same',del:(d.del&&typeof d.del==='object')?d.del:{},tm:Number(d.tm)||0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('تعذّر الحفظ في هذا المتصفح')}}
+function clean(d){
+  var out={title:String(d.title||DEF_TITLE).slice(0,40),projects:[],mode:d.mode==='tab'?'tab':'same'};
   (d.projects||[]).forEach(function(p){
     var u=fixUrl(p&&p.url); if(!p||!p.name||!u)return;
     out.projects.push({id:String(p.id||uid()),name:String(p.name).slice(0,60),desc:String(p.desc||'').slice(0,140),url:u,
-      icon:String(p.icon||'📖').slice(0,8),kind:p.kind==='notebook'?'notebook':'book',color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:'',mod:Number(p.mod)||0});
+      icon:String(p.icon||'📖').slice(0,8),kind:p.kind==='notebook'?'notebook':'book',color:/^#[0-9a-f]{6}$/i.test(p.color||'')?p.color:''});
   });
   return out;
-}/*C2*/
+}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function fixUrl(v){
   v=(v||'').trim(); if(!v)return '';
@@ -294,7 +289,7 @@ function move(i,d){var j=i+d;if(j<0||j>=state.projects.length)return;var t=state
 function del(id){
   var p=state.projects.filter(function(x){return x.id===id})[0];
   if(!p||!confirm('إزالة «'+p.name+'» من الرف؟\nلن تُحذف صفحته ولا ملفاته الأصلية.'))return;
-  state.projects=state.projects.filter(function(x){return x.id!==id});state.del=state.del||{};state.del[id]=Date.now();
+  state.projects=state.projects.filter(function(x){return x.id!==id});
   if(editId===id)resetForm();save();renderAll();toast('أُزيل من الرف')}
 function startEdit(id){
   var p=state.projects.filter(function(x){return x.id===id})[0];if(!p)return;
@@ -310,18 +305,18 @@ $('form').addEventListener('submit',function(e){
   var name=$('fName').value.trim(),url=fixUrl($('fUrl').value);
   if(!name){toast('اكتب الاسم');$('fName').focus();return}
   if(!url){toast('الرابط غير صالح — يجب أن يبدأ بـ https://');$('fUrl').focus();return}
-  var data={name:name,desc:$('fDesc').value.trim(),url:url,icon:icon,kind:$('fKind').value==='notebook'?'notebook':'book',color:color,mod:Date.now()};
+  var data={name:name,desc:$('fDesc').value.trim(),url:url,icon:icon,kind:$('fKind').value==='notebook'?'notebook':'book',color:color};
   if(editId){state.projects.forEach(function(p){if(p.id===editId)Object.assign(p,data)});toast('تم حفظ التعديلات')}
   else{data.id=uid();state.projects.push(data);toast('أُضيف إلى الرف')}
   save();resetForm();renderAll();
 });
 $('fCancel').onclick=resetForm;
-$('mode').onchange=function(){state.mode=this.value;state.tm=Date.now();save();renderHome()};
-$('libName').oninput=function(){state.title=this.value.trim()||DEF_TITLE;state.tm=Date.now();save();renderHome()};
+$('mode').onchange=function(){state.mode=this.value;save();renderHome()};
+$('libName').oninput=function(){state.title=this.value.trim()||DEF_TITLE;save();renderHome()};
 $('q').oninput=renderHome;
 
 $('exp').onclick=function(){
-  var blob=new Blob([JSON.stringify({app:'masahat-amali',version:2,exported:new Date().toISOString(),title:state.title,projects:state.projects,mode:state.mode,del:state.del,tm:state.tm},null,2)],{type:'application/json'});
+  var blob=new Blob([JSON.stringify({app:'masahat-amali',version:2,exported:new Date().toISOString(),title:state.title,projects:state.projects,mode:state.mode},null,2)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='library-backup-'+new Date().toISOString().slice(0,10)+'.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('تم تصدير النسخة');
 };
@@ -330,7 +325,7 @@ $('file').onchange=function(){
   var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();
   r.onload=function(){
     try{var d=clean(JSON.parse(r.result));if(!d.projects.length)throw 0;
-      if(confirm('استيراد '+d.projects.length+' عنصر؟\nسيحل هذا محل ما على الرفوف الآن.')){var now=Date.now();state.projects.forEach(function(p){if(!d.projects.some(function(x){return x.id===p.id})){d.del=d.del||{};d.del[p.id]=now}});d.projects.forEach(function(p){p.mod=now});d.tm=now;state=d;save();resetForm();renderAll();toast('تم الاستيراد')}
+      if(confirm('استيراد '+d.projects.length+' عنصر؟\nسيحل هذا محل ما على الرفوف الآن.')){state=d;save();resetForm();renderAll();toast('تم الاستيراد')}
     }catch(e){toast('الملف غير صالح')}
     inp.value='';
   };
@@ -340,40 +335,7 @@ $('file').onchange=function(){
 document.addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(b)view(b.dataset.view)});
 window.addEventListener('hashchange',function(){view(location.hash.slice(1))});
 
-/*CLOUD*/
-var CK='masahat-amali.cloud',SEEDK='masahat-amali.seeded',syncing=false,timer=null;
-function cfg(){try{return JSON.parse(localStorage.getItem(CK)||'null')}catch(e){return null}}
-function sched(){clearTimeout(timer);if(cfg())timer=setTimeout(sync,1500)}
-/* دمج: كل كتاب بمعرّفه والأحدث تعديلاً يغلب، والمحذوف يبقى محذوفاً */
-function merge(a,b){var del=Object.assign({},b.del,a.del),m={},seen={},out={projects:[],del:del,title:a.title,mode:a.mode,tm:a.tm||0};
- a.projects.concat(b.projects).forEach(function(p){var o=m[p.id];if(!o||(p.mod||0)>(o.mod||0))m[p.id]=p});
- a.projects.concat(b.projects).forEach(function(p){if(seen[p.id]||del[p.id])return;seen[p.id]=1;out.projects.push(m[p.id])});
- if((b.tm||0)>(a.tm||0)){out.title=b.title;out.mode=b.mode;out.tm=b.tm}return out}
-/* أول فتح على جهاز/اختصار فارغ: تُحمَّل مكتبتك من library-import.json المنشور مع التطبيق */
-async function seed(){if(state.projects.length||localStorage.getItem(SEEDK))return;
- try{var r=await fetch('library-import.json',{cache:'no-cache'});if(!r.ok)return;var d=clean(await r.json());if(!d.projects.length)return;state=d;save(true);renderAll()}catch(e){}}
-async function login(){var url=$('sbUrl').value.trim().replace(/\/$/,''),key=$('sbKey').value.trim();
- try{var r=await fetch(url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json',apikey:key},body:JSON.stringify({email:$('sbMail').value.trim(),password:$('sbPass').value})}),j=await r.json();
-  if(!r.ok){toast(j.error_description||j.msg||'تعذّر تسجيل الدخول');return}
-  localStorage.setItem(CK,JSON.stringify({url:url,key:key,s:j}));$('sbPass').value='';toast('تم الدخول');sync()}catch(e){toast('تعذّر الاتصال')}}
-async function sync(){var c=cfg();if(!c||syncing)return;syncing=true;
- try{
-  var refresh=async function(){var r=await fetch(c.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:c.key},body:JSON.stringify({refresh_token:c.s.refresh_token})}),j=await r.json();if(!r.ok)throw Error('انتهت الجلسة، سجّل الدخول من جديد');c.s=Object.assign({user:c.s.user},j);localStorage.setItem(CK,JSON.stringify(c))};
-  if(c.s.expires_at&&Date.now()/1000>c.s.expires_at-60&&c.s.refresh_token)await refresh();
-  var api=async function(ep,o){o=o||{};var go=function(){return fetch(c.url+ep,{method:o.method||'GET',body:o.body,headers:Object.assign({apikey:c.key,Authorization:'Bearer '+c.s.access_token,'Content-Type':'application/json'},o.headers||{})})};var r=await go();if(r.status===401&&c.s.refresh_token){await refresh();r=await go()}return r};
-  var g=await api('/rest/v1/library_data?select=data&limit=1');if(!g.ok)throw Error('أنشئ جدول library_data (انظر README)');var arr=await g.json();
-  if(arr.length){state=merge(state,clean(arr[0].data));save(true);renderAll()}
-  var p=await api(arr.length?'/rest/v1/library_data?user_id=eq.'+c.s.user.id:'/rest/v1/library_data',{method:arr.length?'PATCH':'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({user_id:c.s.user.id,data:state})});
-  if(!p.ok)throw Error('فشل الحفظ السحابي');
-  $('cloudMsg').textContent='● متزامن '+new Date().toLocaleTimeString('ar-SA')
- }catch(e){$('cloudMsg').textContent='● '+e.message}
- finally{syncing=false}}
-/*END*/
 load();renderAll();view(location.hash.slice(1));
-(function(){var c=cfg();$('sbUrl').value=c?c.url:(localStorage.getItem('sbUrl')||'');$('sbKey').value=c?c.key:(localStorage.getItem('sbKey')||'');if(c)$('cloudMsg').textContent='● مسجّل الدخول'})();
-$('sbIn').onclick=login;$('sbNow').onclick=sync;$('sbOut').onclick=function(){localStorage.removeItem(CK);$('cloudMsg').textContent='تم الخروج من المزامنة'};
-document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
-seed().then(function(){sync()});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 })();
