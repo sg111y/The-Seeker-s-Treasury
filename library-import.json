@@ -11,7 +11,7 @@
       "url": "https://sg111y.github.io/-tafsir-isnad/index.html",
       "icon": "🕌",
       "kind": "book",
-      "color": "#5a3e2b"
+      "color": "#1f2a44"
     },
     {
       "id": "o1",
@@ -29,7 +29,7 @@
       "url": "https://sg111y.github.io/Algma3/",
       "icon": "📜",
       "kind": "book",
-      "color": "#6e1b38"
+      "color": "#5e1a33"
     },
     {
       "id": "o3",
@@ -38,7 +38,7 @@
       "url": "https://sg111y.github.io/Mrasil/",
       "icon": "🔖",
       "kind": "book",
-      "color": "#2f3e55"
+      "color": "#3b3226"
     },
     {
       "id": "o4",
@@ -47,7 +47,7 @@
       "url": "https://sg111y.github.io/rawat-alsunna/",
       "icon": "📚",
       "kind": "book",
-      "color": "#7a5c2e"
+      "color": "#6b5530"
     },
     {
       "id": "o5",
@@ -56,7 +56,7 @@
       "url": "https://sg111y.github.io/Isnad/index.html",
       "icon": "🧭",
       "kind": "book",
-      "color": "#4b2e4f"
+      "color": "#4a3a5c"
     },
     {
       "id": "o6",
@@ -65,7 +65,7 @@
       "url": "https://sg111y.github.io/daftar_injazi/",
       "icon": "✍️",
       "kind": "notebook",
-      "color": "#8a4b2d"
+      "color": "#5a3a2a"
     }
   ]
 }
