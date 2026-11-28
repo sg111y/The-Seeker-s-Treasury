@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <style>
+@font-face{font-family:"Title Font";src:url("fonts/title.woff2") format("woff2"),url("fonts/title.ttf") format("truetype"),url("fonts/title.otf") format("opentype");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Lotus Lotfi";src:url("fonts/LotusLotfi-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Lotus Lotfi";src:url("fonts/LotusLotfi-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
 :root{--bg:#f3ede0;--panel:#eae1cf;--paper:#fbf7ec;--line:#d8cdb5;--ink:#2b2118;--muted:#7a6a52;--burg:#1f2a44;--burg2:#33426b;--gold:#b8923a;--goldl:#dcc27c;
@@ -36,8 +37,8 @@ a{color:inherit;text-decoration:none}
 .side .foot{margin-top:auto;color:var(--muted);font-size:.85rem;padding:8px}
 main{flex:1;overflow:auto;padding:34px clamp(16px,4vw,52px) 54px}
 .head{text-align:center;margin-bottom:30px}
-h1{font-size:clamp(2.1rem,5vw,3.1rem);color:var(--burg);line-height:1.6;font-weight:700}
-.divider{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 12px}
+h1{font-family:"Title Font","Lotus Lotfi",serif;font-size:var(--tsize,clamp(2.1rem,6vw,3.1rem));color:var(--burg);line-height:1.7;font-weight:700;margin:0}
+.plaque{display:inline-block;max-width:100%;padding:12px clamp(26px,6vw,64px) 10px;border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px rgba(184,146,58,.55);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));margin-bottom:14px}
 .sub{color:var(--muted);font-size:1rem}
 .search{display:block;margin:18px auto 0;width:min(100%,320px);padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
 /* الرف */
@@ -122,8 +123,7 @@ input[dir=ltr]{text-align:left}
 <main>
   <section id="v-home">
     <div class="head">
-      <h1 id="title">ذخيرة طالب العلم</h1>
-      <div class="divider" aria-hidden="true"></div>
+      <div class="plaque"><h1 id="title">ذخيرة طالب العلم</h1></div>
       <div class="sub" id="sub"></div>
       <input class="search" id="q" type="search" placeholder="ابحث في المكتبة…" aria-label="بحث">
     </div>
@@ -252,7 +252,7 @@ function renderHome(){
   });
   var none=!state.projects.length;
   $('empty').hidden=!none;g.hidden=none;
-  $('title').textContent=state.title;$('brandName').textContent=state.title;document.title=state.title;
+  $('title').textContent=state.title;var L=state.title.length;$('title').style.setProperty('--tsize',L<=16?'':L<=26?'clamp(1.7rem,5vw,2.4rem)':'clamp(1.3rem,4vw,1.8rem)');$('brandName').textContent=state.title;document.title=state.title;
   $('sub').textContent=none?'ابدأ بإضافة كتبك':state.projects.length+' في المكتبة';
   $('count').textContent=state.projects.length+' على الرف';
 }
